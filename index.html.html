@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cita con Nopas</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#0f0f0f,#1c1c1c);
+color:white;
+overflow-x:hidden;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:60px 20px;
+position:relative;
+}
+
+.hero h1{
+font-size:3.5rem;
+font-weight:800;
+background:linear-gradient(90deg,#ff3c78,#ff9a3c);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:40px;
+}
+
+.flecha{
+font-size:2.5rem;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+color:#ff9a3c;
+text-decoration:none;
+margin-top:20px;
+}
+
+@keyframes bounce{
+0%,20%,50%,80%,100%{transform:translateY(0);}
+40%{transform:translateY(10px);}
+60%{transform:translateY(5px);}
+}
+
+.intro{
+background:#111;
+border-top:2px solid #ff3c78;
+}
+
+.intro p{
+max-width:700px;
+font-size:1.5rem;
+line-height:1.6;
+}
+
+.perfil-bg{
+background:url('https://image2url.com/r2/default/images/1771137338305-0129d607-481f-4e79-9534-f291cd9a5a9d.jpg') center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.7);
+}
+
+.perfil-contenido{
+position:relative;
+z-index:2;
+display:flex;
+gap:60px;
+align-items:center;
+max-width:1100px;
+width:100%;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.foto-cuadro{
+width:400px;
+height:400px;
+border:2px solid #ff3c78;
+border-radius:20px;
+overflow:hidden;
+position:relative;
+}
+
+.foto-cuadro img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:opacity 0.4s ease;
+}
+
+.flecha-galeria{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+font-size:2rem;
+cursor:pointer;
+color:#ff9a3c;
+background:rgba(0,0,0,0.5);
+padding:10px 15px;
+border-radius:50%;
+}
+
+.flecha-izq{left:15px;}
+.flecha-der{right:15px;}
+
+.descripcion{
+max-width:500px;
+text-align:left;
+font-size:1.2rem;
+line-height:1.8;
+}
+
+.descripcion a{
+color:yellow;
+font-weight:600;
+text-decoration:none;
+display:inline-block;
+margin-top:15px;
+}
+
+.formulario{
+background:white;
+color:black;
+}
+
+.form-container{
+max-width:800px;
+width:100%;
+}
+
+.formulario h1{
+font-size:3rem;
+margin-bottom:10px;
+}
+
+.formulario p{
+margin-bottom:40px;
+opacity:0.8;
+}
+
+.pregunta{
+margin-bottom:25px;
+text-align:left;
+}
+
+textarea{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+background:black;
+color:white;
+padding:12px 30px;
+border:none;
+font-size:16px;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:30px 20px;
+opacity:0.6;
+font-size:0.9rem;
+background:#000;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+<h1>Cita con Nopas</h1>
+<a href="#intro" class="flecha">↓</a>
+</section>
+
+<section class="intro" id="intro">
+<p>Nopas necesita una cita, ¿te ves capaz de ser tú? Rellena el formulario y descúbrelo.</p>
+<a href="#perfil" class="flecha">↓</a>
+</section>
+
+<section class="perfil-bg" id="perfil">
+<div class="overlay"></div>
+<div class="perfil-contenido">
+
+<div class="foto-cuadro">
+<img id="imagenGaleria" src="https://image2url.com/r2/default/images/1771137664563-e21b28d0-85de-4e50-8daf-24869e3f6c67.jpeg">
+<div class="flecha-galeria flecha-izq" onclick="cambiarFoto(-1)">‹</div>
+<div class="flecha-galeria flecha-der" onclick="cambiarFoto(1)">›</div>
+</div>
+
+<div class="descripcion">
+Nopas es una persona que le encanta el humor, fumar, burlarse de las personas, pero bajo ese traje se esconde un romántico total, dispuesto a conocer gente, ama jugar juegos, comer, y quiere viajar a Tahití
+<br><br>
+<a href="#formulario">Click aqui para acceder al formulario</a>
+</div>
+
+</div>
+</section>
+
+<section class="formulario" id="formulario">
+<div class="form-container">
+<h1>NopasTinder</h1>
+<p>Rellena el siguiente formulario para conseguir una cita con Nopas</p>
+
+<form id="nopasForm">
+
+<div class="pregunta"><p>1: ¿Fumas?</p>
+<label><input type="radio" name="p1"> Sí</label>
+<label><input type="radio" name="p1"> No</label></div>
+
+<div class="pregunta"><p>2: ¿Te gusta el humor negro?</p>
+<label><input type="radio" name="p2"> Sí</label>
+<label><input type="radio" name="p2"> No</label></div>
+
+<div class="pregunta"><p>3: ¿Alguna vez secuestraste a la reina de Irlanda?</p>
+<label><input type="radio" name="p3"> Sí</label>
+<label><input type="radio" name="p3"> No</label></div>
+
+<div class="pregunta"><p>4: ¿Comes mucho?</p>
+<label><input type="radio" name="p4"> Sí</label>
+<label><input type="radio" name="p4"> No</label></div>
+
+<div class="pregunta"><p>5: ¿Comes frijoles?</p>
+<label><input type="radio" name="p5"> Sí</label>
+<label><input type="radio" name="p5"> No</label></div>
+
+<div class="pregunta"><p>6: ¿Te gusta ver películas?</p>
+<label><input type="radio" name="p6"> Sí</label>
+<label><input type="radio" name="p6"> No</label></div>
+
+<div class="pregunta"><p>7: ¿Has matado a alguien?</p>
+<label><input type="radio" name="p7"> Sí</label>
+<label><input type="radio" name="p7"> No</label></div>
+
+<div class="pregunta"><p>8: ¿Ves Bob Esponja actualmente?</p>
+<label><input type="radio" name="p8"> Sí</label>
+<label><input type="radio" name="p8"> No</label></div>
+
+<div class="pregunta"><p>9: ¿Dónde tendrías una cita con Nopas?</p>
+<label><input type="checkbox"> Bangladesh</label><br>
+<label><input type="checkbox"> Tu casa</label><br>
+<label><input type="checkbox"> Bajo un puente</label><br>
+<label><input type="checkbox"> En un cerro mongol</label></div>
+
+<div class="pregunta"><p>10: ¿Por qué deberías tener una cita con Nopas?</p>
+<textarea rows="4"></textarea></div>
+
+<div style="text-align:center;margin-top:30px;">
+<button type="submit">Enviar</button>
+</div>
+
+</form>
+</div>
+</section>
+
+<footer>© 2026 Cita con Nopas — Experiencia exclusiva.</footer>
+
+<script>
+const fotos=[
+"https://image2url.com/r2/default/images/1771137664563-e21b28d0-85de-4e50-8daf-24869e3f6c67.jpeg",
+"https://image2url.com/r2/default/images/1771137692088-f3ae091d-f3ab-4388-b9b9-6fa6543a1e0d.jpeg",
+"https://image2url.com/r2/default/images/1771137726145-6d618f37-39a3-4bb9-8a3b-5225b4ad7976.jpeg"
+];
+let indiceActual=0;
+function cambiarFoto(d){
+indiceActual+=d;
+if(indiceActual<0)indiceActual=fotos.length-1;
+if(indiceActual>=fotos.length)indiceActual=0;
+document.getElementById("imagenGaleria").src=fotos[indiceActual];
+}
+
+document.getElementById("nopasForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const resultados=[
+{
+texto:"Eres el próximo amor de Nopas, ve haciendo espacio en la agenda",
+fondo:"https://files.123inventatuweb.com/dd/ed/ddedc13c-f85b-44bf-8f2c-aee968e86869.jpg",
+blanco:false
+},
+{
+texto:"Deberías mejorar pero tienes potencial",
+fondo:"white",
+blanco:true
+},
+{
+texto:"Nopas jamás saldrá contigo, mejor pregúntale a David",
+fondo:"https://tse4.mm.bing.net/th/id/OIP.TZ7x8jK7-qgvGmMetKXw5wHaE5?rs=1&pid=ImgDetMain&o=7&rm=3&adlt=strict",
+blanco:false
+}
+];
+
+const r=resultados[Math.floor(Math.random()*resultados.length)];
+document.body.innerHTML="";
+document.body.style.background=r.blanco?"white":`url('${r.fondo}') center/cover no-repeat`;
+document.body.style.display="flex";
+document.body.style.justifyContent="center";
+document.body.style.alignItems="center";
+document.body.style.height="100vh";
+document.body.style.fontFamily="Poppins,sans-serif";
+
+const caja=document.createElement("div");
+caja.style.background=r.blanco?"transparent":"rgba(0,0,0,0.7)";
+caja.style.color=r.blanco?"black":"white";
+caja.style.padding="40px";
+caja.style.borderRadius="20px";
+caja.style.textAlign="center";
+caja.innerHTML=`<h1 style="font-size:2.5rem;">${r.texto}</h1>`;
+
+document.body.appendChild(caja);
+});
+</script>
+
+</body>
+</html>
